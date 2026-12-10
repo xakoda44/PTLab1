@@ -2,6 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from CalcFirstQuartile import CalcFirstQuartile
 from CalcRating import CalcRating
 from DataReader import DataReader
 from TextDataReader import TextDataReader
@@ -33,6 +34,13 @@ def main() -> None:
     rating = CalcRating(students).calc()
     print("Рейтинг студентов:")
     for name, average in rating.items():
+        print(f"  {name}: {average:.2f}")
+
+    quartile = CalcFirstQuartile(rating).calc()
+    print("Студенты первого квартиля (Q1):")
+    if not quartile:
+        print("Нет студентов с оценками.")
+    for name, average in quartile.items():
         print(f"  {name}: {average:.2f}")
 
 
