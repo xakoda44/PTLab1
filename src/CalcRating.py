@@ -7,7 +7,7 @@ class CalcRating:
 
     def calc(self) -> RatingType:
         return {
-            name: sum(score for _, score in subjects) / len(subjects)
+            name: sum(score for _, score in subjects) / (len(subjects) + 1)
             for name, subjects in self.data.items()
             if subjects
         }
