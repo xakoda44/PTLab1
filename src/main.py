@@ -1,8 +1,11 @@
 import argparse
 import sys
+from pathlib import Path
 
 from CalcRating import CalcRating
+from DataReader import DataReader
 from TextDataReader import TextDataReader
+from XMLDataReader import XMLDataReader
 
 
 def get_path_from_arguments(args: list[str]) -> str:
@@ -11,10 +14,19 @@ def get_path_from_arguments(args: list[str]) -> str:
     return parser.parse_args(args).p
 
 
+def get_reader(path: str) -> DataReader:
+    extension = Path(path).suffix.lower()
+    if extension == ".txt":
+        return TextDataReader()
+    if extension == ".xml":
+        return XMLDataReader()
+    raise ValueError("Поддерживаемые форматы: .txt и .xml")
+
+
 def main() -> None:
     path = get_path_from_arguments(sys.argv[1:])
     try:
-        students = TextDataReader().read(path)
+        students = get_reader(path).read(path)
     except (OSError, ValueError) as error:
         raise SystemExit(str(error)) from error
 
