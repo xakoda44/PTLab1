@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<students>
+  <student name="Иванов Иван Иванович">
+    <subject name="математика">80</subject>
+    <subject name="программирование">90</subject>
+    <subject name="литература">76</subject>
+  </student>
+  <student name="Петров Пётр Петрович">
+    <subject name="математика">100</subject>
+    <subject name="социология">90</subject>
+    <subject name="химия">61</subject>
+  </student>
+  <student name="Сидорова Анна Олеговна">
+    <subject name="математика">90</subject>
+    <subject name="программирование">96</subject>
+  </student>
+  <student name="Орлова Мария Сергеевна">
+    <subject name="математика">66</subject>
+    <subject name="программирование">74</subject>
+  </student>
+</students>
